@@ -37,7 +37,7 @@ This module lists the options available to the MAD-HYPE and ALPHABETR solver fun
 
 ### Sequencing data simulation
 
-See ***TODO ADD LINK** for a full description of available options.
+See ***TODO ADD LINK*** for a full description of available options.
 
 ### T cell population simulation
 
