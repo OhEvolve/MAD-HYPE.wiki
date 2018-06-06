@@ -16,19 +16,19 @@ The MAD-HYPE repository contains the complete source code and example scripts ne
 
 MAD-HYPE is structured so that the most commonly used functions are available from the main package. For more controlled usage of MAD-HYPE, three subpackages are made available for direct usage.
 
-package `madhype`: provides basic functionality and allows the implemented solvers (MAD-HYPE and ALPHABETR) to be run on simulated or real experimental data
+`madhype`: provides functionality for running MAD-HYPE and ALPHABETR on simulated or real experimental data
   * `run()`: analyzes the supplied sequencing data with the specified solvers
   * `simulate_run()`: simulates a T cell population, generates simulated sequencing data from the T cell population, and analyzes the sequencing data with the specified solvers
-  * package `simulation`: provides functions for generating simulated T cell populations and multicell-per-well sequencing data
+  * `simulation`: provides functions for generating simulated T cell populations and multicell-per-well sequencing data
     * `generate_cells()`: generates a simulated T cell population
     * `generate_data()`: generates sequencing data from a supplied T cell population
-  * package `analysis`: provides functions and modules for analyzing sequencing data using the MAD-HYPE or ALPHABETR methods
-    * module `madhype`
+  * `analysis`: provides functions and modules for analyzing sequencing data using the MAD-HYPE or ALPHABETR methods
+    * `madhype.py`
       * `solve()`: analyzes the given sequencing data using MAD-HYPE
-    * module `alphabetr`
+    * `alphabetr.py`
       * `solve()`: analyzes the given sequencing data using ALPHABETR
-  * package `postprocessing`: provides functions for analyzing the results of applying MAD-HYPE and ALPHABETR
-  * module `defaults`: specifies default options for running MAD-HYPE and ALPHABETR
+  * `postprocessing`: provides functions for analyzing the results of applying MAD-HYPE and ALPHABETR
+  * `defaults.py`: specifies default options for running MAD-HYPE and ALPHABETR
 
 ## Configuration Options
 
