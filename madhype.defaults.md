@@ -33,16 +33,10 @@ This module lists the options available to the MAD-HYPE and ALPHABETR solver fun
     * `'pair_threshold'` (default: `0.9`): cutoff for accepting a potential chain pair
     * `'silent'` (default: `False`): suppress messages to stdout
 
-## General Options
+## Additional information
 
-### Sequencing data simulation
+See [madhype.simulation](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.simulation) for more information about options for simulating T cell populations and sequencing data.
 
-See ***TODO ADD LINK*** for a full description of available options.
+See [madhype.postprocessing](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.postprocessing) for more information about postprocessing options.
 
-### T cell population simulation
-
-See ***TODO ADD LINK*** for a full description of available options.
-
-### Output and post-processing
-
-***TODO***
+See [madhype.analysis](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.analysis) for more information about solver-specific options for MAD-HYPE or ALPHABETR.
