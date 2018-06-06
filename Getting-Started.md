@@ -23,7 +23,7 @@ for solver, result in zip(solvers, results):
 ```
 
 ## Running MAD-HYPE on existing sequencing data
-Existing sequencing data can be supplied to MAD-HYPE using `run()`, which takes a parameter `data` followed by the same parameters as `simulate_run()`. `data` must be structured as described here***TODO ADD LINK***.
+Existing sequencing data can be supplied to MAD-HYPE using `run()`, which takes a parameter `data` followed by the same parameters as `simulate_run()`. `data` must be structured as described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
 
 Note that the &alpha; and &beta; chain IDs may be any hashable object (e.g. int, string). Overlap is allowed between &alpha; chain IDs and &beta; chain IDs.
 
@@ -73,4 +73,4 @@ cells, cell_frequencies = madhype.simulation.generate_cells(num_cells = 3000)
 sequencing_data = madhype.simulation.generate_data(cells, cell_frequencies, num_wells = 96, cpw = 100)
 ```
 
-Further information about setting options for these functions is found on the "madhype.simulation" page ***TODO ADD LINK***.
+Further information about setting options for these functions is described on the page [madhype.simulation](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.simulation).
