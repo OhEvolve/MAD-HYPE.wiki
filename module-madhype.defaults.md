@@ -2,10 +2,12 @@
 
 This module lists the options available to the MAD-HYPE and ALPHABETR solver functions, as well as the convenience functions included in this package. Three `dict`s are included:
   * `general_options`: options not specific to either solver, such as settings for simulating sequencing data
-    * Experimental design
+    * Sequencing data simulation
       * `'num_wells'` (default: `(96,)`): number of wells in each partition
       * `'cpw'` (default: `(50,)`): number of cells/well in each partition
-    * T cell population
+      * `'chain_misplacement_prob'` (default: `0.0`): probability of a chain being sequenced in the wrong well
+      * `'chain_deletion_prob'` (default: `0.1`): probability of a chain failing to be sequenced
+    * T cell population simulation
       * `'num_cells'` (default: `1000`): number of cells in population
       * `'cell_freq_distro'` (default: `'power-law'`): distribution of cell frequencies ('power-law' or 'constant')
       * `'cell_freq_constant'` (default: `1.0`): power-law distribution shape parameter
@@ -14,9 +16,6 @@ This module lists the options available to the MAD-HYPE and ALPHABETR solver fun
       * `'beta_sharing_probs'` (default: `0.0`): list of probabilities for each &beta; chain to be paired with multiple &alpha; chains
       * `'alpha_dual_prob'` (default: `0.0`): probability of a cell having two &alpha; chains
       * `'beta_dual_prob'` (default: `0.0`): probability of a cell having two &beta; chains
-    * Sequencing data simulation
-      * `'chain_misplacement_prob'` (default: `0.0`): probability of a chain being sequenced in the wrong well
-      * `'chain_deletion_prob'` (default: `0.1`): probability of a chain failing to be sequenced
     * Output and post-processing
       * `'silent'` (default: `False`): suppress messages to stdout
       * `'visual'` (default: `True`): ***TODO***
@@ -33,3 +32,17 @@ This module lists the options available to the MAD-HYPE and ALPHABETR solver fun
     * `'iters'` (default: `100`): number of well subsamples to perform
     * `'pair_threshold'` (default: `0.9`): cutoff for accepting a potential chain pair
     * `'silent'` (default: `False`): suppress messages to stdout
+
+## General Options
+
+### Sequencing data simulation
+
+See ***TODO ADD LINK** for a full description of available options.
+
+### T cell population simulation
+
+See ***TODO ADD LINK*** for a full description of available options.
+
+### Output and post-processing
+
+***TODO***
