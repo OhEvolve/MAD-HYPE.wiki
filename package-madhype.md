@@ -14,9 +14,9 @@ This package provides basic functionality for running MAD-HYPE and ALPHABETR on 
   * `run(data, solvers, solver_options, **kwargs)`: analyzes the supplied sequencing data with the specified solvers
   * `simulate_run(solvers, solver_options, **kwargs)`: simulates a T cell population, generates simulated sequencing data from the T cell population, and analyzes the sequencing data with the specified solvers
   * `madhype_solve(data, **kwargs)`: analyzes the given data with the MAD-HYPE method
-    * Note: this convenience function is equivalent to calling `analysis.madhype.solve(...)`.
+    * Note: this convenience function is equivalent to calling `analysis.madhype.solve()`.
   * `alphabetr_solve(data, **kwargs)`: analyzes the given data with the ALPHABETR method
-    * Note: this convenience function is equivalent to calling `analysis.alphabetr.solve(...)`.
+    * Note: this convenience function is equivalent to calling `analysis.alphabetr.solve()`.
 
 ### Using `simulate_run()`
 
@@ -34,7 +34,7 @@ Outputs:
   * `results`:
     * A list of dict with the results of running each solver, processed by the chosen post-processing step.
 
-### Using `run(...)`
+### Using `run()`
 
 The `run()` function allows the user to run either MAD-HYPE or ALPHABETR on an existing sequencing data set. This data set must be structured as follows:
 ***TODO***
