@@ -14,7 +14,7 @@
 
 The function `generate_cells()` generates a population of T cells, as defined by their &alpha; and &beta; chains, from the given parameters. Cell frequencies for each T cell are also assigned based on cell frequency distribution parameters.
 
-See ***TODO ADD LINK*** for a full description of how cells are represented internally in MAD-HYPE.
+See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for a full description of how cells are represented internally in MAD-HYPE.
 
 In addition, cell frequencies are returned as a list of floats summing to approximately 1.0.
 
@@ -57,7 +57,7 @@ This function generates simulated sequencing data given the supplied list of cel
 
 Inputs:
   * `cells`: list of cells
-    * See below for how cells are represented ***TODO ADD LINK***
+    * See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for how cells are represented.
   * `cell_frequencies: list of float
     * Describes the frequency of each cell in the same order as `cells`. Should sum to approximately 1.0.
   * `seed = None`: int or `None`
@@ -65,14 +65,14 @@ Inputs:
 
 Outputs:
   * `sequencing_data`: dict
-    * See ***TODO ADD LINK*** for a full description of how to structure sequencing data
+    * See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for a full description of how to structure sequencing data
 
 Additional Options:
 
 MAD-HYPE and ALPHABETR are both able to analyze experiments which contain variable cells per well. We call a set of wells with the same number of cells/well a *partition*, and each experiment may have any number of partitions each with different numbers of cells. An experiment may also have only a single partition, which means that every well was given the same number of cells. Two options are used to describe this experimental setup:
   * `num_wells`: a `tuple` of `int`, containing the number of wells in each partition
   * `cpw`: a `tuple` of `int`, containing the cells/well in each partition
-`num_wells` and `cpw` must have the same length. Note that the order of each tuple is important for interpreting sequencing data; simulated sequencing data will use numbers of cells in each well in the order described by each tuple. See "Data Representation" (***TODO ADD LINK***) for more details about the interpretation of these options.
+`num_wells` and `cpw` must have the same length. Note that the order of each tuple is important for interpreting sequencing data; simulated sequencing data will use numbers of cells in each well in the order described by each tuple. See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for more details about the interpretation of these options.
 
 Note that these options are given to `simulation.generate_data()` and *not* used by `analysis.madhype.solve()` or `analysis.alphabetr.solve()`. The solver functions use `'num_wells'` and `'cpw'` specified by the sequencing data object (in `data['options']`).
 
