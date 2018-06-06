@@ -6,8 +6,10 @@ The following subpackages are included:
   * `simulation`
   * `analysis`
   * `postprocessing`
+
 The following modules are included:
   * `defaults`
+
 The following functions are included:
   * `run(...)`
   * `simulate_run(...)`
