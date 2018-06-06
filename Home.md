@@ -23,10 +23,8 @@ MAD-HYPE is structured so that the most commonly used functions are available fr
     * `generate_cells()`: generates a simulated T cell population
     * `generate_data()`: generates sequencing data from a supplied T cell population
   * [`analysis`](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.analysis): provides functions and modules for analyzing sequencing data using the MAD-HYPE or ALPHABETR methods
-    * `madhype.py`
-      * `solve()`: analyzes the given sequencing data using MAD-HYPE
-    * `alphabetr.py`
-      * `solve()`: analyzes the given sequencing data using ALPHABETR
+    * `madhype_solve()`: analyzes the given sequencing data using MAD-HYPE
+    * `alphabetr_solve()`: analyzes the given sequencing data using ALPHABETR
   * [`postprocessing`](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.postprocessing): provides functions for analyzing the results of applying MAD-HYPE and ALPHABETR
     * TODO: describe available postprocessing functions
   * [`defaults.py`](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.defaults): specifies default options for running MAD-HYPE and ALPHABETR
