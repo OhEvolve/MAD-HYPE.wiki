@@ -16,20 +16,20 @@ The MAD-HYPE repository contains the complete source code and example scripts ne
 
 MAD-HYPE is structured so that the most commonly used functions are available from the main package. For more controlled usage of MAD-HYPE, three subpackages are made available for direct usage.
 
-`madhype`: provides functionality for running MAD-HYPE and ALPHABETR on simulated or real experimental data
+[`madhype`](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype): provides functionality for running MAD-HYPE and ALPHABETR on simulated or real experimental data
   * `run()`: analyzes the supplied sequencing data with the specified solvers
   * `simulate_run()`: simulates a T cell population, generates simulated sequencing data from the T cell population, and analyzes the sequencing data with the specified solvers
-  * `simulation`: provides functions for generating simulated T cell populations and multicell-per-well sequencing data
+  * [`simulation`](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.simulation): provides functions for generating simulated T cell populations and multicell-per-well sequencing data
     * `generate_cells()`: generates a simulated T cell population
     * `generate_data()`: generates sequencing data from a supplied T cell population
-  * `analysis`: provides functions and modules for analyzing sequencing data using the MAD-HYPE or ALPHABETR methods
+  * [`analysis`](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.analysis): provides functions and modules for analyzing sequencing data using the MAD-HYPE or ALPHABETR methods
     * `madhype.py`
       * `solve()`: analyzes the given sequencing data using MAD-HYPE
     * `alphabetr.py`
       * `solve()`: analyzes the given sequencing data using ALPHABETR
-  * `postprocessing`: provides functions for analyzing the results of applying MAD-HYPE and ALPHABETR
+  * [`postprocessing`](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.postprocessing): provides functions for analyzing the results of applying MAD-HYPE and ALPHABETR
     * TODO: describe available postprocessing functions
-  * `defaults.py`: specifies default options for running MAD-HYPE and ALPHABETR
+  * [`defaults.py`](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.defaults): specifies default options for running MAD-HYPE and ALPHABETR
 
 ## Run-time Options
 
