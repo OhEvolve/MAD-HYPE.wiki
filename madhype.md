@@ -28,7 +28,7 @@ Inputs:
   * `solver_options`: list of dict
     * Each dict contains parameters for the solver specified by the corresponding entry in `solvers`. The parameters available for MAD-HYPE and ALPHABETR are listed in `defaults.madhype_options` and `defaults.alphabetr_options`, respectively. Parameters not specified here will be set to their default values in `defaults`.
   * `**kwargs`:
-    * Each key-value pair of `defaults.general_options` can be included here to change the value of any setting from its default value. See ***TODO ADD LINK*** for a full list of available options.
+    * Each key-value pair of `defaults.general_options` can be included here to change the value of any setting from its default value. See [madhype.defaults](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.defaults) for a full list of available options.
 
 Outputs:
   * `results`:
@@ -36,7 +36,7 @@ Outputs:
 
 ### `run(data, solvers, solver_options, **kwargs)`
 
-The `run()` function allows the user to run either MAD-HYPE or ALPHABETR on an existing sequencing data set. This data set must be structured as described on the "Data Representation" page ***TODO ADD LINK***.
+The `run()` function allows the user to run either MAD-HYPE or ALPHABETR on an existing sequencing data set. This data set must be structured as described on [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
 
 Inputs:
   * `data`: a sequencing data set, structured as described above
@@ -50,4 +50,4 @@ Outputs:
 
 ### General and solver-specific options
 
-A full list of the options available to the MAD-HYPE and ALPHABETR solvers, as well as the MAD-HYPE convenience functions, can be found here***TODO INCLUDE LINK***.
+See [madhype.defaults](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.defaults) for a full list of the options available to the MAD-HYPE and ALPHABETR solvers, as well as the MAD-HYPE convenience functions.
