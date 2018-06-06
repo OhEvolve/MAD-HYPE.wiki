@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Running MAD-HYPE on simulated data
 Once installed, MAD-HYPE can be used by importing the package `madhype`. The following script simulates sequencing data for a randomly generated T cell population and analyzes it using both MAD-HYPE and ALPHABETR:
 
