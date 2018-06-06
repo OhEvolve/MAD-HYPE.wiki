@@ -1,4 +1,4 @@
-# Sequencing data structure
+# Sequencing data representation
 
 ## dict keys, etc.
 
@@ -6,5 +6,5 @@
 
 ### ordering wells
 
-## Cell data structure
+# Cell representation
 
