@@ -28,9 +28,14 @@ MAD-HYPE is structured so that the most commonly used functions are available fr
     * `alphabetr.py`
       * `solve()`: analyzes the given sequencing data using ALPHABETR
   * `postprocessing`: provides functions for analyzing the results of applying MAD-HYPE and ALPHABETR
+    * TODO: describe available postprocessing functions
   * `defaults.py`: specifies default options for running MAD-HYPE and ALPHABETR
 
-## Configuration Options
+## Run-time Options
+
+The values in the module `defaults` specify default values for parameters used when calling `simulate_run()`, `run()`, the individual solvers `madhype.solve()` and `alphabetr.solve()`, and the simulation code in the `simulation` subpackage. *These values must be changed prior to installation in order to change the default behavior of MAD-HYPE.*
+
+A description of each parameter and instructions for changing their values at run-time is provided here.
 
 # Acknowledgements
 
