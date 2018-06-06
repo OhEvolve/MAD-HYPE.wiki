@@ -9,13 +9,13 @@ This module lists the options available to the MAD-HYPE and ALPHABETR solver fun
       * `'chain_deletion_prob'` (default: `0.1`): probability of a chain failing to be sequenced
     * T cell population simulation
       * `'num_cells'` (default: `1000`): number of cells in population
-      * `'cell_freq_distro'` (default: `'power-law'`): distribution of cell frequencies ('power-law' or 'constant')
-      * `'cell_freq_constant'` (default: `1.0`): power-law distribution shape parameter
-      * `'cell_freq_max'` (default: `0.01`): power-law distribution scale parameter
       * `'alpha_sharing_probs'` (default: `0.0`): list of probabilities for each &alpha; chain to be paired with multiple &beta; chains
       * `'beta_sharing_probs'` (default: `0.0`): list of probabilities for each &beta; chain to be paired with multiple &alpha; chains
       * `'alpha_dual_prob'` (default: `0.0`): probability of a cell having two &alpha; chains
       * `'beta_dual_prob'` (default: `0.0`): probability of a cell having two &beta; chains
+      * `'cell_freq_distro'` (default: `'power-law'`): distribution of cell frequencies ('power-law' or 'constant')
+      * `'cell_freq_constant'` (default: `1.0`): power-law distribution shape parameter
+      * `'cell_freq_max'` (default: `0.01`): power-law distribution scale parameter
     * Output and post-processing
       * `'silent'` (default: `False`): suppress messages to stdout
       * `'visual'` (default: `True`): ***TODO***
