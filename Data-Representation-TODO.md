@@ -1,5 +1,7 @@
 # Sequencing data representation
 
+
+
 ## dict keys, etc.
 
 ## Variable cells per well
@@ -16,4 +18,4 @@ A dual T cell with two &alpha; chains and a single &beta; chain might be represe
 
 ` (('a1','a2'), ('b1',)) `
 
-Note that chain IDs may be any hashable object. All chain IDs produced by generate_cells() are `int`s, but when creating cell populations manually it may be convenient to use `string` chain IDs (for example, corresponding to the chain's DNA sequence).
+Note that chain IDs may be any hashable object. All chain IDs produced by `generate_cells()` are `int`s, but when creating cell populations manually it may be convenient to use `string` chain IDs (for example, corresponding to the chain's DNA sequence).
