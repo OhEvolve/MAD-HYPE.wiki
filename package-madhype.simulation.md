@@ -12,15 +12,9 @@
 
 ### `generate_cells(seed = None, **kwargs)`
 
-The function `generate_cells()` generates a population of T cells, as defined by their &alpha; and &beta; chains, from the given parameters. Cell frequencies for each T cell are also assigned based on cell frequency distribution parameters. Cells are represented as 2-tuples, where the first element is a tuple of &alpha; chain IDs and the second a tuple of &beta; chain IDs. For example, a cell with a single &alpha; chain (ID='a1') and a single &beta; chain (ID='b1') would be represented as:
+The function `generate_cells()` generates a population of T cells, as defined by their &alpha; and &beta; chains, from the given parameters. Cell frequencies for each T cell are also assigned based on cell frequency distribution parameters.
 
-` (('a1',), ('b1',)) `
-
-A dual T cell with two &alpha; chains and a single &beta; chain might be represented as:
-
-` (('a1','a2'), ('b1',)) `
-
-Note that chain IDs may be any hashable object. All chain IDs produced by generate_cells() are `int`s, but when creating cell populations manually it may be convenient to use `string` chain IDs (for example, corresponding to the chain's DNA sequence).
+See ***TODO ADD LINK*** for a full description of how cells are represented internally in MAD-HYPE.
 
 In addition, cell frequencies are returned as a list of floats summing to approximately 1.0.
 
@@ -35,14 +29,38 @@ Outputs:
   * `cell_frequencies`: list of floats, describing 
 
 Additional Options:
-  * `
+  * `num_cells`: int
+    * Specify the size of the generated T cell population. See "Usage Notes" below.
+  * `alpha_sharing_probs`: float or list of float
+    * If float, then this represents the probability of an &alpha; chain coexisting in two distinct cells with different &beta; chains. The inverse of this value is the probability of the &alpha; chain coexisting with only a single distinct &beta; chain.
+    * If list of float, then the `i`th element (0-indexed) is the probability of an &alpha; chain coexisting with `i+1` distinct &beta; chains.
+  * `beta_sharing_probs`: float or list of float
+    * Analogous to `alpha_sharing_probs`
+  * `alpha_dual_prob`: float
+    * Specify the probability of a cell containing two &alpha; chains.
+  * `beta_dual_prob`: float
+    * Specify the probability of a cell containing two &beta; chains.
+  * `cell_freq_distro`: 'power-law' or 'constant'
+    * If 'constant', all cells have the same frequency (`1./num_cells`).
+    * If 'power-law', cells are assigned frequencies from a list of floats following the power-law relation ***TODO***
+  * `cell_freq_constant`: float
+    * Shape parameter for power-law frequency distribution. See `cell_freq_distro` above.
+  * `cell_freq_max`: float
+    * Scale parameter for power-law frequency distribution. See `cell_freq_distro` above.
 
 Usage Notes:
   * It is not always possible to generate a cell population of an exact size with the given probabilities of &alpha; and &beta; chain sharing. The particular method used to generate the cell population occasionally produces less than the requested number of cells. In this case, additional non-dual cells with no chain sharing are added as needed to get the requested number of cells.
 
 ### `generate_data(cells, cell_frequencies, seed = None, **kwargs)`
 
-## Simulation Options
+This function generates simulated sequencing data given the supplied list of cells and cell frequencies and the specified options. It assumes there are enough copies of each cell in the overall population to ensure that cells are not 'depleted' during well placement (i.e. the probability of a cell being in one well is independent of that cell being in a different well). Data is returned as a dict describing the &alpha; chain and &beta; chain IDs found in each well after sequencing. Additional options allow the user to specify probabilities of certain experimental errors.
+
+Inputs:
+  * `cells`: list of cells, in the form
+
+Outputs:
+
+Additional Options:
 
 MAD-HYPE and ALPHABETR are both able to analyze experiments which contain variable cells per well. We call a set of wells with the same number of cells/well a *partition*, and each experiment may have any number of partitions each with different numbers of cells. An experiment may also have only a single partition, which means that every well was given the same number of cells. Two options are used to describe this experimental setup:
   * `'num_wells'`: a `tuple` of `int`, containing the number of wells in each partition
@@ -50,3 +68,15 @@ MAD-HYPE and ALPHABETR are both able to analyze experiments which contain variab
 `'num_wells'` and `'cpw'` must have the same length. Note that the order of each tuple is important for interpreting sequencing data; simulated sequencing data will use numbers of cells to each well in the order described by each tuple.
 
 These options are given to `simulation.generate_data()` to generate simulated sequencing data. They will *not* be used by `analysis.madhype.solve()` or `analysis.alphabetr.solve()`, which use `'num_wells'` and `'cpw'` specified by the sequencing data object (in `data['options']`).
+
+## Cell representation
+
+Cells are represented as 2-tuples, where the first element is a tuple of &alpha; chain IDs and the second a tuple of &beta; chain IDs. For example, a cell with a single &alpha; chain (ID='a1') and a single &beta; chain (ID='b1') would be represented as:
+
+` (('a1',), ('b1',)) `
+
+A dual T cell with two &alpha; chains and a single &beta; chain might be represented as:
+
+` (('a1','a2'), ('b1',)) `
+
+Note that chain IDs may be any hashable object. All chain IDs produced by generate_cells() are `int`s, but when creating cell populations manually it may be convenient to use `string` chain IDs (for example, corresponding to the chain's DNA sequence).
