@@ -56,18 +56,31 @@ Usage Notes:
 This function generates simulated sequencing data given the supplied list of cells and cell frequencies and the specified options. It assumes there are enough copies of each cell in the overall population to ensure that cells are not 'depleted' during well placement (i.e. the probability of a cell being in one well is independent of that cell being in a different well). Data is returned as a dict describing the &alpha; chain and &beta; chain IDs found in each well after sequencing. Additional options allow the user to specify probabilities of certain experimental errors.
 
 Inputs:
-  * `cells`: list of cells, in the form
+  * `cells`: list of cells
+    * See below for how cells are represented ***TODO ADD LINK***
+  * `cell_frequencies: list of float
+    * Describes the frequency of each cell in the same order as `cells`. Should sum to approximately 1.0.
+  * `seed = None`: int or `None`
+    * optional seed used to generate random numbers
 
 Outputs:
+  * `sequencing_data`: dict
+    * See ***TODO ADD LINK*** for a full description of how to structure sequencing data
 
 Additional Options:
 
 MAD-HYPE and ALPHABETR are both able to analyze experiments which contain variable cells per well. We call a set of wells with the same number of cells/well a *partition*, and each experiment may have any number of partitions each with different numbers of cells. An experiment may also have only a single partition, which means that every well was given the same number of cells. Two options are used to describe this experimental setup:
-  * `'num_wells'`: a `tuple` of `int`, containing the number of wells in each partition
-  * `'cpw'`: a `tuple` of `int`, containing the cells/well in each partition
+  * `num_wells`: a `tuple` of `int`, containing the number of wells in each partition
+  * `cpw`: a `tuple` of `int`, containing the cells/well in each partition
 `'num_wells'` and `'cpw'` must have the same length. Note that the order of each tuple is important for interpreting sequencing data; simulated sequencing data will use numbers of cells to each well in the order described by each tuple.
 
-These options are given to `simulation.generate_data()` to generate simulated sequencing data. They will *not* be used by `analysis.madhype.solve()` or `analysis.alphabetr.solve()`, which use `'num_wells'` and `'cpw'` specified by the sequencing data object (in `data['options']`).
+Note that these options are given to `simulation.generate_data()` and *not* used by `analysis.madhype.solve()` or `analysis.alphabetr.solve()`. The solver functions use `'num_wells'` and `'cpw'` specified by the sequencing data object (in `data['options']`).
+
+The following options describe parameters for simulating experimental error:
+  * `chain_deletion_prob`: float
+    * probability of a chain being 'deleted' (i.e. failing to be sequenced)
+  * `chain_misplacement_prob`: float
+    * probability of a chain being sequenced in the wrong well
 
 ## Cell representation
 
