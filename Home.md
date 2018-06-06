@@ -31,7 +31,7 @@ MAD-HYPE is structured so that the most commonly used functions are available fr
 
 ## Run-time Options
 
-The values in the module `defaults` specify default values for parameters used when calling `simulate_run()`, `run()`, the individual solvers `madhype.solve()` and `alphabetr.solve()`, and the simulation code in the `simulation` subpackage. *These values must be changed prior to installation in order to change the default behavior of MAD-HYPE.*
+The values in the module `defaults` specify default values for parameters used when calling `simulate_run()`, `run()`, the individual solvers `analysis.madhype_solve()` and `analysis.alphabetr_solve()`, and the simulation code in the `simulation` subpackage. *These values must be changed prior to installation in order to change the default behavior of MAD-HYPE.*
 
 A description of each parameter and instructions for changing their values at run-time is provided here.
 
