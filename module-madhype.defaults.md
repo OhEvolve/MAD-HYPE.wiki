@@ -18,18 +18,18 @@ This module lists the options available to the MAD-HYPE and ALPHABETR solver fun
       * `'chain_misplacement_prob'` (default: `0.0`): probability of a chain being sequenced in the wrong well
       * `'chain_deletion_prob'` (default: `0.1`): probability of a chain failing to be sequenced
     * Output and post-processing
-      * `'silent'` (default: `False`): ***TODO***
+      * `'silent'` (default: `False`): suppress messages to stdout
       * `'visual'` (default: `True`): ***TODO***
       * `'compare'` (default: `False`): ***TODO***
 
   * `madhype_options`: options specific to the MAD-HYPE solver
-    * `'threshold'` (default: `0.1`):
-    * `'fdr'` (default: `0.01`):
-    * `'prior_alpha'` (default: `1.0`):
-    * `'prior_match'` (default: `1.0`):
-    * `'silent'` (default: `False`):
+    * `'threshold'` (default: `0.1`): probability threshold for accepting a chain pair
+    * `'fdr'` (default: `0.01`): false detection rate threshold for accepting a chain pair
+    * `'prior_alpha'` (default: `1.0`): ***TODO***
+    * `'prior_match'` (default: `1.0`): ***TODO***
+    * `'silent'` (default: `False`): suppress messages to stdout
 
   * `alphabetr_options`: options specific to the ALPHABETR solver
-    * `'iters'` (default: `100`):
-    * `'pair_threshold'` (default: `0.9`):
-    * `'silent'` (default: `False`):
+    * `'iters'` (default: `100`): number of well subsamples to perform
+    * `'pair_threshold'` (default: `0.9`): cutoff for accepting a potential chain pair
+    * `'silent'` (default: `False`): suppress messages to stdout
