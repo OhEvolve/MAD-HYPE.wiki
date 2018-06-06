@@ -12,11 +12,11 @@ Sequencing data is represented as a `dict` that must, at a minimum, have the fol
 
 Note that the &alpha; and &beta; chain IDs may be any hashable object (e.g. int, string). Overlap is allowed between &alpha; chain IDs and &beta; chain IDs.
 
-Additionally, the order of num_wells and cpw are not commutative; that is, if num_wells = (36,60) and cpw = (100,1000), the first 36 elements of well_data['A'] and well_data['B'] will be analyzed as though there are 100 cells/well, and the subsequent 60 elements will be analyzed under 1000 cells/well.
-
 ## Variable cells per well
 
-### ordering wells
+MAD-HYPE and ALPHABETR are both able to analyze experiments which contain variable cells per well. We call a set of wells with the same number of cells/well a *partition*, and each experiment may have any number of partitions each with different numbers of cells/well. An experiment may also have only a single partition, which means that every well was given the same number of cells. To describe this setup, both `data['options']['num_wells']` and `data['options']['cpw']` are tuples describing the number of wells and number of cells/well in each partition.
+
+`data['options']['num_wells']` and `data['options']['cpw']` must have the same length. Additionally, the order of num_wells and cpw are not commutative; that is, if num_wells = (36,60) and cpw = (100,1000), the first 36 elements of well_data['A'] and well_data['B'] will be analyzed as though there are 100 cells/well, and the subsequent 60 elements will be analyzed under 1000 cells/well.
 
 # Cell Representation
 
