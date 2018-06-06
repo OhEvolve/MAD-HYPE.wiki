@@ -10,18 +10,18 @@
 
 ### `madhype_solve(data, **kwargs)`
 
-This function analyzes `data` using the MAD-HYPE method. `data` must be structured as described here ***TODO ADD LINK***.
+This function analyzes `data` using the MAD-HYPE method. `data` must be structured as described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
 
 Inputs:
   * `data`: sequencing data
-    * See ***TODO ADD LINK*** for details on how sequencing data should be structured.
+    * See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for details on how sequencing data should be structured.
   * `**kwargs`:
     * All key-value pairs of `defaults.madhype_options` can be included here to alter their default values. A full description of these options is listed below under "Additional Options".
 
 Outputs:
   * `results`: list
     * a list of tuples in the format `(cell, cell_probability, cell_frequency)` where
-      * `cell` is in the format described here ***TODO ADD LINK***.
+      * `cell` is in the format described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
       * `cell_probability` is a float describing the probability of the chain pair being correct.
       * `cell_frequency` is a dict mapping keys 'i', 'j', and 'ij' to floats describing the estimated frequencies of cells with only the &alpha; chain, only the &beta; chain, and both chains.
 
@@ -39,7 +39,7 @@ Additional Options:
 
 ### `alphabetr_solve(data, **kwargs)`
 
-This function analyzes `data` using the ALPHABETR method. `data` must be structured as described here ***TODO ADD LINK***.
+This function analyzes `data` using the ALPHABETR method. `data` must be structured as described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
 
 Inputs:
   * `data`: sequencing data
@@ -50,8 +50,8 @@ Inputs:
 Outputs:
   * `results`: list
     * a list of tuples in the format `(cell, cell_score, cell_frequency)` where
-      * `cell` is in the format described here ***TODO ADD LINK***.
-      * `cell_score` is the fraction of iterations predicting this chain pair (see ***TODO CITE ALPHABETR*** for a complete description); higher `cell_score` indicates higher confidence in this cell.
+      * `cell` is in the format described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
+      * `cell_score` is the fraction of iterations predicting this chain pair; higher `cell_score` indicates higher confidence in this cell.
       * `cell_frequency` is a dict in the same format as for `madhype_solve()`
         * Note that ALPHABETR does not attempt to estimate frequencies of the &alpha; or &beta; chain alone, so 'i' and 'j' map to 0.0.
 
