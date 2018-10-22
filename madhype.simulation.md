@@ -42,7 +42,7 @@ Additional Options:
     * Specify the probability of a cell containing two &beta; chains.
   * `cell_freq_distro`: 'power-law' or 'constant'
     * If 'constant', all cells have the same frequency (`1./num_cells`).
-    * If 'power-law', cells are assigned frequencies from a list of floats following the power-law relation ***TODO***
+    * If 'power-law', cells are assigned frequencies from a list of floats following a power-law relation
   * `cell_freq_constant`: float
     * Shape parameter for power-law frequency distribution. See `cell_freq_distro` above.
   * `cell_freq_max`: float
