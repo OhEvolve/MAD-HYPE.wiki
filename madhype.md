@@ -30,7 +30,9 @@ Inputs:
   * `**kwargs`:
     * Each key-value pair of `defaults.general_options` can be included here to change the value of any setting from its default value. See [madhype.defaults](https://github.com/OhEvolve/MAD-HYPE/wiki/madhype.defaults) for a full list of available options.
 
-Outputs:
+Output (returns `(data, results)`):
+  * `data`:
+    * The simulated sequencing data set generated and given to the solvers. Structured as described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation)
   * `results`:
     * A list of dict with the results of running each solver, processed by the chosen post-processing step.
 
@@ -44,7 +46,7 @@ Inputs:
   * `solver_options`: Same as `simulate_run()`
   * `**kwargs`: Same as `simulate_run()`
 
-Outputs:
+Output:
   * `results`:
     * A list of dict with the results of running each solver, processed by the chosen post-processing step.
 
