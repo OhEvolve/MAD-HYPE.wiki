@@ -21,22 +21,3 @@ Inputs:
     * See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for details on how sequencing data should be structured.
   * `**kwargs`:
     * All key-value pairs of `defaults.madhype_options` can be included here to alter their default values. A full description of these options is listed below under "Additional Options".
-
-Outputs:
-  * `results`: list
-    * a list of tuples in the format `(cell, cell_probability, cell_frequency)` where
-      * `cell` is in the format described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
-      * `cell_probability` is a float describing the probability of the chain pair being correct.
-      * `cell_frequency` is a dict mapping keys 'i', 'j', and 'ij' to floats describing the estimated frequencies of cells with only the &alpha; chain, only the &beta; chain, and both chains.
-
-Additional Options:
-  * `threshold`: float
-    * Probability threshold for accepting a chain pair. Chain pairs with a lower probability than this value are not included in the final `results` list.
-  * `fdr`: float
-    * False detection rate (FDR) threshold for filtering chain pairs.
-  * `prior_alpha`: float
-    * Constant for the power-law cell frequency distribution ***TODO ADD FORMULA***
-  * `prior_match`: float
-    * Prior probability for a random &alpha; and &beta; pair to be a true chain pair. ***TODO CHECK THIS IS CORRECT***
-  * `silent`: boolean
-    * Suppress output to stdout during analysis.
