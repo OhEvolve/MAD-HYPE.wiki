@@ -72,7 +72,7 @@ If a list of true cells is supplied in the sequencing data object (via the `'cel
   * `'pattern'`:
   * `'xy'`:
 
-If no true cells are supplied, and a subject reference in the style of [Howie et al. (2015)](http://stm.sciencemag.org/content/7/301/301ra131.full) is included in the options given to `run()` via the keyword arg `reference` (or in `madhype.defaults.general_options['reference']), the following additional entries are included:
+If no true cells are supplied, and a subject reference in the style of [Howie et al. (2015)](http://stm.sciencemag.org/content/7/301/301ra131.full) is included in the options given to `run()` via the keyword arg `reference` (or in `madhype.defaults.general_options['reference']`), the following additional entries are included:
   * `'positives'`:
   * `'negatives'`:
   * `'neutrals'`:
