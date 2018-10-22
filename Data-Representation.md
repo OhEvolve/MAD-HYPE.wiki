@@ -9,6 +9,8 @@ Sequencing data is represented as a `dict` that must, at a minimum, have the fol
     * `'cpw'`: a tuple of the number of cells per well in each partition. Its length should match that of `data['options']['num_wells']`
   * `'cells'` (optional): a list of cells in the format described below in "Cell Representation"
     * If included, this is used by some post-processing scripts to compute performance of the analysis, such as the number of correct and incorrect predicted chain pairs and the fraction of true chain pairs that were predicted.
+  * `'pairs'` (optional): a list of chain pairs, in tuples of the form `(alpha_id, beta_id)`
+    * This should be included if `'cells'` (above) is included.
 
 Note that the &alpha; and &beta; chain IDs may be any hashable object (e.g. int, string). Overlap is allowed between &alpha; chain IDs and &beta; chain IDs.
 
