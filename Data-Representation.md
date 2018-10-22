@@ -37,7 +37,7 @@ Analysis results are returned when applying either MAD-HYPE or ALPHABETR to sequ
 `[(cell_0, score_0, freqs_0), (cell_1, score_1, freqs_1), ...]`
 
 where
-  * `cell_n` is the representation of the `n`th cell returned by the solver (see [Cell Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation#cell-representation) above)
+  * `cell_n` is the representation of the `n`th cell returned by the solver (see [Cells](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation#cells) above)
   * `score_n` is a `float` indicating the `n`th cell's score (as defined by the solver)
   * `freqs_n` is a `dict` indicating the cell frequencies estimated as part of analysis
     * `'ij'`: the estimated frequency of clones containing both this cell's &alpha; and &beta; chains
@@ -48,4 +48,31 @@ Elements of the list are not in any particular order, and must be sorted to top-
 
 # Postprocessing Results
 
-TODO
+The result of running `madhype.simulate_run()` or `madhype.run()` is a `list` describing the result of running each solver, as well as any additional statistics, if computed. The elements of the results list are in the same order as the `solvers` and `solver_options` arguments given to `simulate_run()` or `run()`.
+
+Each element of the `list` is a `dict`, which always contains the following entries:
+  * `'raw_results'`: the object returned by the solver (see [Analysis Results](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation#analysis-results) above)
+
+If a list of true cells is supplied in the sequencing data object (via the `'cells'` key) when calling `run()`, then the following additional entries are available. These entries are always available when calling `simulate_run()`:
+  * `'positives'`:
+  * `'negatives'`:
+  * `'total'`:
+  * `'frac_repertoire'`:
+  * `'freqs'`:
+  * `'positive_matched_freqs'`:
+  * `'negative_matched_freqs'`:
+  * `'non_matched_freqs'`:
+  * `'positive_confidence'`:
+  * `'pattern'`:
+  * `'xy'`:
+
+If no true cells are supplied, and a subject reference in the style of [Howie et al. (2015)](http://stm.sciencemag.org/content/7/301/301ra131.full) is included in the options given to `run()` via the keyword arg `reference` (or in `madhype.defaults.general_options['reference']), the following additional entries are included:
+  * `'positives'`:
+  * `'negatives'`:
+  * `'neutrals'`:
+  * `'total'`:
+  * `'pattern'`:
+  * `'matches'`:
+  * `'x'`:
+  * `'y'`:
+  * `'options'`:
