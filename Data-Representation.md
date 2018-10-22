@@ -1,4 +1,4 @@
-# Sequencing Data Representation
+# Sequencing Data
 
 Sequencing data is represented as a `dict` that must, at a minimum, have the following key-value pairs:
   * `'well_data'`: a `dict` with key-value pairs:
@@ -18,7 +18,7 @@ MAD-HYPE and ALPHABETR are both able to analyze experiments which contain variab
 
 `data['options']['num_wells']` and `data['options']['cpw']` must have the same length. Additionally, the order of num_wells and cpw are not commutative; that is, if num_wells = (36,60) and cpw = (100,1000), the first 36 elements of well_data['A'] and well_data['B'] will be analyzed as though there are 100 cells/well, and the subsequent 60 elements will be analyzed under 1000 cells/well.
 
-# Cell Representation
+# Cells
 
 Cells are represented as 2-tuples, where the first element is a tuple of &alpha; chain IDs and the second a tuple of &beta; chain IDs. For example, a cell with a single &alpha; chain (ID='a1') and a single &beta; chain (ID='b1') would be represented as:
 
@@ -29,3 +29,23 @@ A dual T cell with two &alpha; chains and a single &beta; chain might be represe
 ` (('a1','a2'), ('b1',)) `
 
 Note that chain IDs may be any hashable object. All chain IDs produced by `generate_cells()` are `int`s, but when creating cell populations manually it may be convenient to use `string` chain IDs (for example, corresponding to the chain's DNA sequence).
+
+# Analysis Results
+
+Analysis results are returned when applying either MAD-HYPE or ALPHABETR to sequencing data. Results are returned as a `list` of `tuple` elements, structured as:
+
+`[(cell_0, score_0, freqs_0), (cell_1, score_1, freqs_1), ...]`
+
+where
+  * `cell_n` is the representation of the `n`th cell returned by the solver (see [Cell Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation#cell-representation) above)
+  * `score_n` is a `float` indicating the `n`th cell's score (as defined by the solver)
+  * `freqs_n` is a `dict` indicating the cell frequencies estimated as part of analysis
+    * `'ij'`: the estimated frequency of clones containing both this cell's &alpha; and &beta; chains
+    * `'i'`: the estimated frequency of clones containing the cell's &alpha; chain but not its &beta; chain (ALPHABETR returns frequency of 0.0)
+    * `'j'`: the estimated frequency of clones containing the cell's &beta; chain but not its &alpha; chain (ALPHABETR returns frequency of 0.0)
+
+Elements of the list are not in any particular order, and must be sorted to top-scoring clones.
+
+# Postprocessing Results
+
+TODO
