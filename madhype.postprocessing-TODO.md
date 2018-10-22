@@ -40,29 +40,3 @@ Additional Options:
     * Prior probability for a random &alpha; and &beta; pair to be a true chain pair. ***TODO CHECK THIS IS CORRECT***
   * `silent`: boolean
     * Suppress output to stdout during analysis.
-
-### `alphabetr_solve(data, **kwargs)`
-
-This function analyzes `data` using the ALPHABETR method. `data` must be structured as described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
-
-Inputs:
-  * `data`: sequencing data
-    * Same as for `madhype_solve()`.
-  * `**kwargs`:
-    * All key-value pairs of `defaults.madhype_options` can be included here to alter their default values. A full description of these options is listed below under "Additional Options".
- 
-Outputs:
-  * `results`: list
-    * a list of tuples in the format `(cell, cell_score, cell_frequency)` where
-      * `cell` is in the format described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation).
-      * `cell_score` is the fraction of iterations predicting this chain pair; higher `cell_score` indicates higher confidence in this cell.
-      * `cell_frequency` is a dict in the same format as for `madhype_solve()`
-        * Note that ALPHABETR does not attempt to estimate frequencies of the &alpha; or &beta; chain alone, so 'i' and 'j' map to 0.0.
-
-Additional Options:
-  * `iters`: int
-    * Number of well subsamples to repeat ALPHABETR on
-  * `pair_threshold`: float
-    * Cutoff for returning a chain pair in the `results` list. Chain pairs with a `cell_score` below this threshold are not included.
-  * `silent`: boolean
-    * Suppress output to stdout during analysis.
