@@ -50,7 +50,7 @@ where
     * `'i'`: the estimated frequency of clones containing the cell's &alpha; chain but not its &beta; chain (ALPHABETR returns frequency of 0.0)
     * `'j'`: the estimated frequency of clones containing the cell's &beta; chain but not its &alpha; chain (ALPHABETR returns frequency of 0.0)
 
-Elements of the list are not in any particular order, and must be sorted to top-scoring clones.
+Elements of the list are not in any particular order, and must be sorted to identify top-scoring clones.
 
 ## Postprocessing Results
 
