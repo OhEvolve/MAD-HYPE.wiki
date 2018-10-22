@@ -58,14 +58,14 @@ This function generates simulated sequencing data given the supplied list of cel
 Inputs:
   * `cells`: list of cells
     * See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for how cells are represented.
-  * `cell_frequencies: list of float
+  * `cell_frequencies`: list of float
     * Describes the frequency of each cell in the same order as `cells`. Should sum to approximately 1.0.
   * `seed = None`: int or `None`
     * optional seed used to generate random numbers
 
 Outputs:
   * `sequencing_data`: dict
-    * See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for a full description of how to structure sequencing data
+    * See [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation) for a full description of sequencing data is structured
 
 Additional Options:
 
