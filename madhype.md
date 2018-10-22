@@ -34,7 +34,7 @@ Output (returns `(data, results)`):
   * `data`:
     * The simulated sequencing data set generated and given to the solvers. Structured as described in [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation)
   * `results`:
-    * A list of dict with the results of running each solver, processed by the chosen post-processing step.
+    * A list of dict with the results of running each solver, processed by the chosen post-processing step (see [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation#postprocessing-results)).
 
 ### `run(data, solvers, solver_options, **kwargs)`
 
@@ -48,7 +48,7 @@ Inputs:
 
 Output:
   * `results`:
-    * A list of dict with the results of running each solver, processed by the chosen post-processing step.
+    * A list of dict with the results of running each solver, processed by the chosen post-processing step (see [Data Representation](https://github.com/OhEvolve/MAD-HYPE/wiki/Data-Representation#postprocessing-results)).
 
 ### General and solver-specific options
 
